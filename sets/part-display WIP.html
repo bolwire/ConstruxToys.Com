@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts Display</title>
+    <style>
+        /* Basic styling for the page */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Style for the popup overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Style for the popup content */
+        .popup {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            position: relative;
+            text-align: center;
+        }
+
+        /* Style for the close button */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* Style for the part image */
+        .part-image {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- List of parts -->
+    <ul>
+        <li><a href="#" class="part-link" data-part="Blue Knot">Blue Knot</a>: 500</li>
+        <li><a href="#" class="part-link" data-part="Green Knot">Green Knot</a></li>
+        <li><a href="#" class="part-link" data-part="Medium Gray Beam">Medium Gray Beam</a></li>
+        <!-- Add more parts as needed -->
+    </ul>
+
+    <!-- Popup overlay -->
+    <div class="overlay" id="popup-overlay">
+        <div class="popup">
+            <span class="close-btn" id="close-btn">&times;</span>
+            <img src="" alt="Part Image" class="part-image" id="part-image" width="400" height="400">
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const partLinks = document.querySelectorAll('.part-link');
+        const popupOverlay = document.getElementById('popup-overlay');
+        const closeBtn = document.getElementById('close-btn');
+        const partImage = document.getElementById('part-image');
+
+        // Event listener for the part links to show the popup
+        partLinks.forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                const part = this.getAttribute('data-part');
+                partImage.src = `../images/part-images/${part}.jpg`;
+                popupOverlay.style.display = 'flex';
+            });
+        });
+
+        // Event listener for the close button to hide the popup
+        closeBtn.addEventListener('click', function() {
+            popupOverlay.style.display = 'none';
+        });
+
+        // Event listener to close the popup when clicking outside the popup content
+        window.addEventListener('click', function(event) {
+            if (event.target === popupOverlay) {
+                popupOverlay.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
